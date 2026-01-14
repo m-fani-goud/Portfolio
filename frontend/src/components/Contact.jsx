@@ -12,11 +12,24 @@ export default function Contact() {
     e.preventDefault();
 
     try {
-      await axios.post("http://localhost:5000/api/contact", form);
-      alert("Message sent successfully!");
+      const response = await axios.post(
+        "https://portfolio-lot6.onrender.com/api/contact",
+        form,
+        {
+          headers: {
+            "Content-Type": "application/json"
+          }
+        }
+      );
+
+      alert(response.data.message || "Message sent successfully!");
       setForm({ name: "", email: "", message: "" });
     } catch (error) {
-      alert("Something went wrong. Please try again.");
+      console.error("Contact form error:", error);
+      alert(
+        error.response?.data?.message ||
+        "Server error. Please try again later."
+      );
     }
   };
 
@@ -44,7 +57,9 @@ export default function Contact() {
             placeholder="Your Name"
             required
             value={form.name}
-            onChange={(e) => setForm({ ...form, name: e.target.value })}
+            onChange={(e) =>
+              setForm({ ...form, name: e.target.value })
+            }
           />
 
           <input
@@ -52,7 +67,9 @@ export default function Contact() {
             placeholder="Email Address"
             required
             value={form.email}
-            onChange={(e) => setForm({ ...form, email: e.target.value })}
+            onChange={(e) =>
+              setForm({ ...form, email: e.target.value })
+            }
           />
 
           <textarea
@@ -68,7 +85,9 @@ export default function Contact() {
           <button type="submit">Send Message</button>
         </form>
 
-        <p>I usually reply within 24 hours</p>
+        <p style={{ textAlign: "center", marginTop: "10px", color: "#777" }}>
+          I usually reply within 24 hours
+        </p>
       </div>
     </section>
   );
